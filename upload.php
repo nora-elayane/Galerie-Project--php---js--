@@ -9,36 +9,7 @@
             display: none ;
         }
         .wid{
-            width:400px;
-        }
-
-        
-
-.image-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
-    gap: 20px; 
-    padding: 20px;
-}
-
-
-.image-item {
-    overflow: hidden;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
-    transition: transform 0.3s ease; 
-}
-
-.image-item img {
-    width: 100%;
-    height: 200px; 
-    object-fit: cover; 
-    display: block;
-}
-
-
-.image-item:hover {
-    transform: translateY(-5px); 
+    width: 500px;
 }
     </style>
 </head>
@@ -76,20 +47,19 @@ if($_SERVER["REQUEST_METHOD"]== "POST"){
         }
         $dest = "images/". $nomImage ;
         move_uploaded_file($img["tmp_name"] , $dest) ;
-        file_put_contents("galerie.txt" , $dest . "," . $desc . "\n" , FILE_APPEND) ;
+        file_put_contents("galerie.txt" , $dest . "," . $desc . "\n" , FILE_APPEND ) ;
 
     }
 }
 ?>
 <?php 
 if(is_file("galerie.txt")){
-    $contenu = file_get_contents("galerie.txt");
-    $new = explode("\n" , $contenu);
-    echo "<div class='image-grid'>" ;
-    foreach ($new as  $value) {
+    $contenu = file("galerie.txt" , FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
+    echo "<div >" ;
+    foreach ($contenu as  $value) {
        $l = explode("," , $value) ;
-       $image = "<img src='$l[0]'>" ;
-       echo "<div class='image-item'>
+       $image = "<img name='image' width='150px' src='$l[0]'>" ;
+       echo "<div >
         $image 
     </div> ";
        
@@ -102,9 +72,9 @@ echo "</div> ";
         function ajouter(){
             d.classList.toggle("hidden") ;
         }
-        let imgs = document.querySelectorAll("img") ; 
+        let imgs = document.querySelectorAll("[name='image']") ; 
         for(img of imgs){
-            img.addEventListener("click" , function(){img.classList.toggle("wid")})
+            img.addEventListener("click" , function(event){event.target.classList.toggle("wid")})
         }
     </script>
 </body>
